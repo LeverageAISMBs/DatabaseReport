@@ -1,0 +1,96 @@
+
+import { NavLinkItem, ComparisonMatrixRow, SectionId } from './types';
+
+export const NAV_LINKS: NavLinkItem[] = [
+  { id: SectionId.Home, label: 'Introduction' },
+  { id: SectionId.Market, label: 'Market Overview' },
+  { id: SectionId.Relational, label: 'The New Relational' },
+  { id: SectionId.Edge, label: 'The Edge & Beyond' },
+  { id: SectionId.Specialized, label: 'Specialized Stacks' },
+  { id: SectionId.Lakehouse, label: 'The Data Lakehouse' },
+  { id: SectionId.Matrix, label: 'Comparison Matrix' },
+  { id: SectionId.Future, label: 'Future Prospectus' },
+];
+
+export const COMPARISON_DATA: ComparisonMatrixRow[] = [
+  {
+    technology: 'PostgreSQL',
+    type: 'Relational (ORDBMS)',
+    costModel: 'Open-Source (Managed: Usage-based)',
+    strengths: 'Extensible, reliable, feature-rich (JSON, GIS), large community.',
+    weaknesses: 'Complex to manage/scale, connection pooling.',
+    optimalUseCase: 'General-purpose primary database. The "default" choice.',
+  },
+  {
+    technology: 'Firebase (Firestore)',
+    type: 'NoSQL (Document) / BaaS',
+    costModel: 'Pay-per-read/write/doc',
+    strengths: 'Real-time by default, fast dev speed, integrated auth.',
+    weaknesses: 'Vendor lock-in, complex/costly queries at scale.',
+    optimalUseCase: 'Real-time mobile/web apps (chat, social), MVPs.',
+  },
+  {
+    technology: 'Supabase',
+    type: 'Postgres / BaaS',
+    costModel: 'Usage-based (generous free tier)',
+    strengths: 'Open-source (no lock-in), uses Postgres, all-in-one backend.',
+    weaknesses: 'Tied to their API tools (though optional).',
+    optimalUseCase: 'Firebase-alternative, MVPs, projects needing Postgres + APIs.',
+  },
+  {
+    technology: 'Neon',
+    type: 'Serverless Postgres',
+    costModel: 'Pay-per-use (compute, storage)',
+    strengths: 'Scales to zero, instant branches, separates storage/compute.',
+    weaknesses: 'Newer tech, potential for cold starts.',
+    optimalUseCase: 'Dev/staging envs, serverless apps, variable-traffic apps.',
+  },
+  {
+    technology: 'Convex',
+    type: 'Stateful Backend / BaaS',
+    costModel: 'Usage-based',
+    strengths: 'Real-time by default, transactional, eliminates API layer.',
+    weaknesses: 'New paradigm, vendor lock-in.',
+    optimalUseCase: 'Reactive web apps, projects with complex state logic.',
+  },
+  {
+    technology: 'Manticore Search',
+    type: 'Search Engine',
+    costModel: 'Open-Source (Managed: Usage-based)',
+    strengths: 'Extremely fast search, low resource use, SQL-like syntax.',
+    weaknesses: 'Specialized tool, not a primary DB.',
+    optimalUseCase: 'Adding fast full-text search to an existing app.',
+  },
+  {
+    technology: 'Turso (libSQL)',
+    type: 'Edge (Replicated SQLite)',
+    costModel: 'Usage-based (reads, writes)',
+    strengths: 'Extremely fast global reads, uses SQLite, scales to zero.',
+    weaknesses: 'High write latency (to primary), read-heavy focus.',
+    optimalUseCase: 'Blogs, e-commerce catalogs, marketing sites, docs.',
+  },
+  {
+    technology: 'Cloudflare D1',
+    type: 'Edge (Replicated SQLite)',
+    costModel: 'Usage-based',
+    strengths: 'Integrates with Cloudflare Workers, serverless.',
+    weaknesses: 'Newer product, eventual consistency model.',
+    optimalUseCase: 'Simple data persistence for serverless functions at the edge.',
+  },
+  {
+    technology: 'S3 / R2',
+    type: 'Object Storage',
+    costModel: 'Pay-per-storage/request (R2: no egress)',
+    strengths: 'Infinitely scalable, cheap, durable.',
+    weaknesses: 'Not a database, slow, "data swamp" risk.',
+    optimalUseCase: 'Storing raw data, assets, backups, data lake foundation.',
+  },
+  {
+    technology: 'Apache Iceberg',
+    type: 'Data Lakehouse (Table Format)',
+    costModel: 'Open-Source (N/A)',
+    strengths: 'ACID on data lakes, time travel, open format, SQL queries.',
+    weaknesses: 'Complex ecosystem, not for app (OLTP) workloads.',
+    optimalUseCase: 'Large-scale analytics (OLAP) on data in object storage.',
+  },
+];
